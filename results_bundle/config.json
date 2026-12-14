@@ -1,0 +1,14 @@
+{
+  "batch_size": 64,
+  "max_len": 64,
+  "stage1_epochs": 5,
+  "stage1_lr": 0.0001,
+  "stage1_warmup_steps": 200,
+  "stage2_max_epochs": 10,
+  "stage2_lr": 0.0002,
+  "stage2_warmup_steps": 200,
+  "early_stopping_patience": 1,
+  "weight_decay": 0.01,
+  "bf16": true,
+  "init_std": 0.04149210639297962
+}

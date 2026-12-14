@@ -1,0 +1,7 @@
+,BLEU,BLEU,chrF,chrF
+,mean,std,mean,std
+model,,,,
+NLLB,24.51,0.15,30.91,0.18
+en-fr,39.54,0.19,42.64,0.26
+en-ko,40.51,0.13,43.49,0.18
+scratch,38.52,0.51,41.39,0.45

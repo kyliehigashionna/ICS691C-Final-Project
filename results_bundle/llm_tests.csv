@@ -1,0 +1,13 @@
+﻿,comparison,criterion,mean a,mean b,a better / tie / worse,Wilcoxon p (two-sided)
+0,en-ko vs en-fr,accuracy,3.59,3.61,19 / 62 / 19,0.9407
+1,en-ko vs en-fr,fluency,4.33,4.32,16 / 68 / 16,0.8416
+2,en-ko vs en-fr,word_order,4.56,4.51,12 / 76 / 12,0.6444
+3,en-ko vs en-fr,all,4.16,4.15,18 / 53 / 29,0.7506
+4,en-ko vs scratch,accuracy,3.59,3.18,33 / 53 / 14,0.0118
+5,en-ko vs scratch,fluency,4.33,4.18,22 / 62 / 16,0.2858
+6,en-ko vs scratch,word_order,4.56,4.39,16 / 75 / 9,0.178
+7,en-ko vs scratch,all,4.16,3.92,35 / 44 / 21,0.0419
+8,en-fr vs scratch,accuracy,3.61,3.18,28 / 55 / 17,0.0089
+9,en-fr vs scratch,fluency,4.32,4.18,22 / 65 / 13,0.3621
+10,en-fr vs scratch,word_order,4.51,4.39,17 / 73 / 10,0.2817
+11,en-fr vs scratch,all,4.15,3.92,34 / 44 / 22,0.037

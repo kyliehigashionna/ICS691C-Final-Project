@@ -1,0 +1,20 @@
+# Temporary training checkpoints and the in-run backup
+local_tmp/
+results_training_backup.pkl
+*.pkl
+
+# Executed copies made by scripts/run_all.sh
+outputs/
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
