@@ -1,7 +1,10 @@
 # Python 3.12.3
-# Install PyTorch first with the build for your GPU: https://pytorch.org/get-started/locally/
-# then: pip install -r requirements.txt
-torch==2.15.0
+#
+# 1. Install PyTorch first, using the build for your GPU:
+#      https://pytorch.org/get-started/locally/
+#    The results were produced with torch 2.15.0 (CUDA, NVIDIA A100).
+#    torch is not listed below so this file never replaces your GPU build.
+# 2. Then: pip install -r requirements.txt
 transformers==5.24.1
 accelerate==1.16.0
 sentencepiece==0.2.3
