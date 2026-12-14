@@ -66,6 +66,9 @@ pip install -r requirements.txt
 # 2. Data
 bash scripts/download_data.sh
 
+If `download_data.sh` fails (ManyThings.org sometimes blocks scripted downloads with HTTP 406),
+download `jpn-eng.zip` in a browser from https://www.manythings.org/anki/ and unzip `jpn.txt` into `data/`.
+
 # 3. Credentials for the LLM judge (section 7 only)
 export AZURE_OPENAI_KEY=...
 export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com/
