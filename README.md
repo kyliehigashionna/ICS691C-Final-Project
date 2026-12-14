@@ -74,7 +74,7 @@ Without credentials, run sections 1–6 and skip 7; the saved judge scores are i
 
 1. Open `ICS691_Final_Project_Code.ipynb` in Colab (File → Upload notebook, or open it from GitHub).
 2. Choose an **A100 or L4 GPU** (Runtime → Change runtime type).
-3. Make a `data` folder in the Files panel and upload `jpn.txt` into it, so the path is `/content/data/jpn.txt`.
+3. Make a `data` folder in the Files panel and upload `jpn.txt` (from this repo's `data/` folder) into it, so the path is `/content/data/jpn.txt`.
 4. Run all cells from top to bottom (Runtime → Run all). The first cell installs the packages Colab is missing.
 5. Download the `results_bundle/` folder from the Files panel before the session ends. Colab deletes its files when the runtime disconnects.
 
