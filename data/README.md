@@ -15,4 +15,4 @@ or download `jpn-eng.zip` by hand from https://www.manythings.org/anki/ and put 
 Japanese, attribution) and 117,022 rows; the notebook checks the row count.
 
 The file is not committed to this repository. Tatoeba sentences are licensed
-CC BY 2.0 FR; the attribution column credits each sentence's contributors.
+CC BY 2.0; the attribution column credits each sentence's contributors.

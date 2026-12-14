@@ -1,3 +1,7 @@
+# Dataset (download with scripts/download_data.sh)
+data/*
+!data/README.md
+
 # Temporary training checkpoints and the in-run backup
 local_tmp/
 results_training_backup.pkl
