@@ -7,6 +7,7 @@
 #   export AZURE_OPENAI_KEY=...
 #   export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com/
 # Without them the run stops at section 7, because it cannot ask for them headless.
+# NOTE: section 8 overwrites results_bundle/ (the reported results). Back it up first if you want to keep it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

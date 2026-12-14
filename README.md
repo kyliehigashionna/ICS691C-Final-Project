@@ -74,7 +74,13 @@ export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com/
 bash scripts/run_all.sh
 ```
 
-Or open `ICS691_Final_Project_Code.ipynb` in Jupyter / VS Code and run the cells in order. Without Azure credentials, run sections 1–6 and skip 7; the saved judge scores are in `results_bundle/llm_scores.json`.
+Or open `ICS691_Final_Project_Code.ipynb` in Jupyter / VS Code and run the cells in order. 
+
+**Note:** Section 8 deletes and rewrites `results_bundle/`, which holds the reported results.
+Copy it first (`cp -r results_bundle results_bundle_reported`) if you want to keep them.
+Without Azure credentials, `run_all.sh` stops at section 7 (LLM judge), so section 8 never runs.
+To rerun without credentials, open the notebook and run sections 1–6 by hand.
+The saved judge scores are in `results_bundle/llm_scores.json`.
 
 **Reproducibility.** Each seed fixes the data split, embedding initialization and training randomness. GPU kernels and bf16 are not bit-for-bit deterministic, so retrained scores can differ slightly (in the second decimal) from the saved ones. The LLM judge runs at temperature 0, but API models may change over time.
 
