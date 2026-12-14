@@ -18,6 +18,5 @@ scipy==1.18.1
 tqdm==4.70.1
 ipywidgets==8.1.9
 openai==3.60.0
-# Only needed for scripts/run_all.sh (not used in the original VS Code run):
+# Only needed to run the notebook outside VS Code:
 jupyter
-nbconvert

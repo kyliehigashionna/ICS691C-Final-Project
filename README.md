@@ -32,10 +32,7 @@ The full write-up is in [`report/`](report/).
 .
 ├── ICS691_Final_Project_Code.ipynb   # the whole pipeline, with outputs from the reported run
 ├── requirements.txt                  # Python dependencies (install PyTorch first)
-├── scripts/
-│   ├── download_data.sh              # fetches data/jpn.txt
-│   └── run_all.sh                    # runs the notebook end to end, headless
-├── data/                             # jpn.txt goes here (not committed; see data/README.md)
+├── data/                             # jpn.txt is here
 ├── results_bundle/                   # saved results of the reported run (CSV/JSON)
 └── report/                           # written report (PDF)
 ```
@@ -55,37 +52,35 @@ The Stage 2 learning rate was chosen by a grid search on the seed-42 validation 
 
 ## How to reproduce
 
-Tested with Python 3.12 on Linux with one NVIDIA A100 (bf16). Training takes about 25 min per pretrained model and 21 min for scratch, so about 1.5–2 hours for all runs.
+Tested with Python 3.12 on Linux with one NVIDIA A100 (bf16). Training takes about 25 min per pretrained model and 21 min for scratch on one A100. With 3 models × 3 seeds that is about 3.5 hours of training, and about 4 hours for the whole notebook including evaluation.
 
+1. **Set up the environment**
+   ```bash
+   python -m venv .venv && source .venv/bin/activate
+   pip install torch            # pick the command for your GPU at https://pytorch.org/get-started/locally/
+   pip install -r requirements.txt
+   ```
+2. **Get the data:** Verify that `jpn.txt` is in the `data/` folder. Otherwise, download `jpn-eng.zip` from https://www.manythings.org/anki/, unzip it, and put `jpn.txt` in `data/`.
+3. **Run the notebook:** open `ICS691_Final_Project_Code.ipynb` in Jupyter or VS Code with the `.venv` kernel and run all cells from top to bottom. Results are saved to `results_bundle/` by the last cell.
+
+Section 7 (LLM judge) needs Azure OpenAI credentials. The notebook asks for them when it reaches that section, or you can set them beforehand:
 ```bash
-# 1. Environment
-python -m venv .venv && source .venv/bin/activate
-pip install torch            # pick the command for your GPU at https://pytorch.org/get-started/locally/
-pip install -r requirements.txt
-
-# 2. Data
-bash scripts/download_data.sh
-
-If `download_data.sh` fails (ManyThings.org sometimes blocks scripted downloads with HTTP 406),
-download `jpn-eng.zip` in a browser from https://www.manythings.org/anki/ and unzip `jpn.txt` into `data/`.
-
-# 3. Credentials for the LLM judge (section 7 only)
 export AZURE_OPENAI_KEY=...
 export AZURE_OPENAI_ENDPOINT=https://<your-resource>.openai.azure.com/
-
-# 4. Run everything
-bash scripts/run_all.sh
 ```
+Without credentials, run sections 1–6 and skip 7; the saved judge scores are in `results_bundle/llm_scores.json`.
 
-Or open `ICS691_Final_Project_Code.ipynb` in Jupyter / VS Code and run the cells in order. 
+### Running on Google Colab
 
-**Note:** Section 8 deletes and rewrites `results_bundle/`, which holds the reported results.
-Copy it first (`cp -r results_bundle results_bundle_reported`) if you want to keep them.
-Without Azure credentials, `run_all.sh` stops at section 7 (LLM judge), so section 8 never runs.
-To rerun without credentials, open the notebook and run sections 1–6 by hand.
-The saved judge scores are in `results_bundle/llm_scores.json`.
+1. Open `ICS691_Final_Project_Code.ipynb` in Colab (File → Upload notebook, or open it from GitHub).
+2. Choose an **A100 or L4 GPU** (Runtime → Change runtime type).
+3. Make a `data` folder in the Files panel and upload `jpn.txt` into it, so the path is `/content/data/jpn.txt`.
+4. Run all cells from top to bottom (Runtime → Run all). The first cell installs the packages Colab is missing.
+5. Download the `results_bundle/` folder from the Files panel before the session ends. Colab deletes its files when the runtime disconnects.
 
-**Reproducibility.** Each seed fixes the data split, embedding initialization and training randomness. GPU kernels and bf16 are not bit-for-bit deterministic, so retrained scores can differ slightly (in the second decimal) from the saved ones. The LLM judge runs at temperature 0, but API models may change over time.
+A full run takes about 4 hours on an A100, so a Colab Pro runtime is recommended to avoid disconnects. To test the pipeline more quickly, set `SEEDS = [41]` in the setup cell for a single run (about 1.5 hours).
+
+**Reproducibility.** Each seed fixes the data split, embedding initialization and training randomness. GPU kernels and bf16 are not bit-for-bit deterministic, so retrained scores can differ slightly (in the second decimal) from the saved ones. The LLM judge runs at temperature 0, but API models may change over time. 
 
 ## Results bundle
 
